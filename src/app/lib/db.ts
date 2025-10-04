@@ -1,17 +1,15 @@
 import { PrismaClient } from "@prisma/client";
 
-const PrismaClientSingleton = () => {
-  return new PrismaClient();
-};
-// const globalForPrisma = global as unknown as { prisma: PrismaClient };
+declare global {
+  // Prevent multiple instances of Prisma Client in development
+  // eslint-disable-next-line no-var
+  var prisma: PrismaClient | undefined;
+}
 
-// export const prisma = globalForPrisma.prisma || new PrismaClient();
+export const prisma =
+  globalThis.prisma ||
+  new PrismaClient({
+    log: ["query"], // optional, for debugging
+  });
 
-// if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prisma;
-declare const globalThis: {
-  prismaGlobal: ReturnType<typeof PrismaClientSingleton>;
-} & typeof global;
-
-const prisma = globalThis.prismaGlobal ?? PrismaClientSingleton();
-export default prisma;
-if (process.env.NODE_ENV !== "production") globalThis.prismaGlobal = prisma;
+if (process.env.NODE_ENV !== "production") globalThis.prisma = prisma;

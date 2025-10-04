@@ -1,6 +1,4 @@
-"use client"
 import Createpost from "./actions/actions";
-
 
 export default function Home() {
   return (

@@ -1,10 +1,6 @@
-// src/app/actions/createPost.ts
-"use server";
+import { prisma } from "../lib/db";
 
-import prisma from "../lib/db";
-import { revalidatePath } from "next/cache";
-
-export default async function createPost(formData: FormData): Promise<void> {
+export default async function createPost(formData: FormData) {
   const title = formData.get("title");
   const content = formData.get("content");
 
@@ -13,12 +9,7 @@ export default async function createPost(formData: FormData): Promise<void> {
   }
 
   await prisma.post.create({
-    data: {
-      title,
-      content,
-    },
+    data: { title, content },
   });
-
-  // Refresh the page (or specific route) so new posts show up
-  revalidatePath("/"); 
 }
+
